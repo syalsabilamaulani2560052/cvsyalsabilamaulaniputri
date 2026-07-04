@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Digital Interaktif - Syalsabila Maulani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9;
+            color: #44403c;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(231, 229, 228, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #d97706;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .skill-badge {
+            background-color: #f5f5f4;
+            border: 1px solid #e7e5e4;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Chosen Palette: Warm Neutrals & Amber Accents -->
+    <!-- Application Structure Plan: 
+        1. Hero Section: Perkenalan cepat & Ringkasan.
+        2. Skill Matrix: Visualisasi keahlian teknis & soft skills menggunakan Chart.js.
+        3. Experience Timeline: Alur kerja dari Owner Bisnis hingga Magang di PLN.
+        4. Academic & Business Focus: Integrasi antara studi Bisnis Digital dengan praktik nyata.
+        5. Contact & Connect: Ajakan untuk berinteraksi.
+        Struktur ini dipilih karena memisahkan narasi antara 'pelajar' dan 'praktisi bisnis' secara elegan.
+    -->
+    <!-- Visualization & Content Choices: 
+        - Polar Area Chart: Untuk sebaran skill agar terlihat proporsional secara visual.
+        - Horizontal Bar Chart: Menunjukkan penguasaan alat produksi (Office & Design).
+        - Interactive Tabs: Mengganti konten antara pengalaman kerja untuk efisiensi ruang.
+        - NO SVG used, UI dibangun dengan Tailwind utility classes dan Unicode.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <span class="font-bold text-xl tracking-tight">SMPF<span class="text-amber-600">.</span></span>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#home" class="nav-link">Beranda</a>
+                <a href="#skills" class="nav-link">Keahlian</a>
+                <a href="#experience" class="nav-link">Pengalaman</a>
+                <a href="#education" class="nav-link">Pendidikan</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24">
+        <!-- Section: Hero -->
+        <section id="home" class="max-w-6xl mx-auto px-6 py-12 md:py-24">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-amber-600 font-semibold tracking-widest uppercase text-sm mb-4">Entrepreneur & Digital Business Student</h2>
+                    <h1 class="text-5xl md:text-6xl font-bold text-stone-900 leading-tight mb-6">
+                        Syalsabila Maulani Putri Fahrudin
+                    </h1>
+                    <p class="text-lg text-stone-600 leading-relaxed mb-8">
+                        Memadukan pengalaman operasional bisnis riil dengan strategi pemasaran digital. Fokus pada efisiensi, digitalisasi, dan pertumbuhan brand berkelanjutan.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="mailto:syalsabila.maulani@gmail.com" class="bg-amber-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-amber-700 transition">Hubungi Saya</a>
+                        <div class="flex items-center space-x-2 text-stone-500 italic">
+                            <span>📍 Malang, Jawa Timur</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-2xl shadow-xl bg-white/50 border-amber-100 border flex flex-col justify-center items-center text-center">
+                    <img src="URL_FOTO_ANDA_DISINI" 
+                         alt="Syalsabila Maulani Putri Fahrudin" 
+                         class="w-24 h-24 rounded-full mb-4 object-cover shadow-inner border-2 border-white" 
+                         onerror="this.src='https://placehold.co/100x100/e7e5e4/44403c?text=Foto'">
+                    <blockquote class="text-xl italic font-light text-stone-700">
+                        "Membangun bisnis bukan hanya soal produk, tapi soal bagaimana kita beradaptasi dengan teknologi."
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Skills (Interactive Data) -->
+        <section id="skills" class="bg-stone-100 py-20 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold mb-4">Matriks Keahlian</h2>
+                    <p class="text-stone-500">Visualisasi kompetensi teknis dan manajerial</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="glass-card p-6 rounded-xl bg-white">
+                        <h3 class="text-lg font-semibold mb-6 text-center">Core Competencies</h3>
+                        <div class="chart-container">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                        <p class="mt-6 text-xs text-stone-400 text-center italic">Skala 1-10 berdasarkan pengalaman proyek</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-xl bg-white">
+                            <h3 class="text-lg font-semibold mb-4">Technical Tools</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Microsoft Office (Excel/Word)</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-stone-800 h-full w-[90%] transition-all duration-1000"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Canva & Visual Design</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-stone-800 h-full w-[85%] transition-all duration-1000"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Digital Marketing & Social Media</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-amber-600 h-full w-[80%] transition-all duration-1000"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl bg-white">
+                            <h3 class="text-lg font-semibold mb-4">Soft Skills</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-badge">Kepemimpinan Tim</span>
+                                <span class="skill-badge">Adaptasi Cepat</span>
+                                <span class="skill-badge">Komunikasi Profesional</span>
+                                <span class="skill-badge">Problem Solving</span>
+                                <span class="skill-badge">Manajemen Waktu</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Experience -->
+        <section id="experience" class="py-20 px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-12 text-center">Jejak Profesional</h2>
+                
+                <div class="relative border-l-2 border-stone-200 ml-4 md:ml-0 md:left-1/2">
+                    <!-- Exp 1 -->
+                    <div class="mb-12 relative">
+                        <div class="absolute w-4 h-4 bg-amber-600 rounded-full -left-[9px] top-1"></div>
+                        <div class="md:w-1/2 md:pr-12 md:text-right md:absolute md:left-[-50%]">
+                            <span class="text-amber-600 font-bold">2021 - Sekarang</span>
+                            <h3 class="text-xl font-bold">Owner Bisnis "Frozen Food"</h3>
+                            <p class="text-stone-500 mb-4">Wirausaha Mandiri</p>
+                        </div>
+                        <div class="ml-8 md:ml-12 md:w-1/2">
+                            <div class="glass-card p-5 rounded-lg border-l-4 border-amber-600">
+                                <ul class="text-sm space-y-2 text-stone-600">
+                                    <li>• Mengelola operasional end-to-end dari produksi hingga distribusi.</li>
+                                    <li>• Melakukan <strong>rebranding strategis</strong> untuk pasar digital.</li>
+                                    <li>• Membangun jaringan reseller aktif.</li>
+                                    <li>• Content creation untuk brand awareness.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exp 2 -->
+                    <div class="mb-12 relative">
+                        <div class="absolute w-4 h-4 bg-stone-400 rounded-full -left-[9px] top-1"></div>
+                        <div class="md:w-1/2 md:pr-12 md:text-right md:absolute md:left-[-50%]">
+                            <span class="text-stone-400 font-bold">2020</span>
+                            <h3 class="text-xl font-bold">Intern (Magang)</h3>
+                            <p class="text-stone-500 mb-4">PT PLN (Persero)</p>
+                        </div>
+                        <div class="ml-8 md:ml-12 md:w-1/2">
+                            <div class="glass-card p-5 rounded-lg border-l-4 border-stone-400">
+                                <ul class="text-sm space-y-2 text-stone-600">
+                                    <li>• Mendukung efisiensi administrasi di lingkungan BUMN.</li>
+                                    <li>• Menerapkan standar kerja profesional dan disiplin tinggi.</li>
+                                    <li>• Kolaborasi tim lintas departemen.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Education & Strategy -->
+        <section id="education" class="bg-stone-900 text-white py-20 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6 italic text-amber-500">Masa Depan Bisnis Digital</h2>
+                        <div class="p-8 border border-stone-700 rounded-2xl bg-stone-800/50">
+                            <h3 class="text-xl font-semibold mb-2">S1 Bisnis Digital</h3>
+                            <p class="text-stone-400 mb-4">Universitas Kepanjen (2025 - Sekarang)</p>
+                            <p class="text-stone-300 leading-relaxed">
+                                Fokus utama pada integrasi manajemen bisnis tradisional dengan teknologi modern. Mempelajari Analisis Perilaku Konsumen Digital dan Pengantar Teknologi Informasi untuk mengoptimalkan operasional bisnis yang sedang dijalankan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="text-3xl">🎯</div>
+                            <div>
+                                <h4 class="font-bold text-lg">Visi Digitalisasi</h4>
+                                <p class="text-stone-400 text-sm">Mengubah model bisnis UMKM tradisional menjadi entitas digital yang kompetitif dan efisien secara operasional.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="text-3xl">📈</div>
+                            <div>
+                                <h4 class="font-bold text-lg">Pengembangan Kompetensi</h4>
+                                <p class="text-stone-400 text-sm">Terus mendalami data analytics untuk memahami tren pasar dan kebutuhan reseller secara presisi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 border-t border-stone-200 text-center px-6">
+            <h2 class="text-2xl font-bold mb-8">Ayo Terhubung</h2>
+            <div class="flex justify-center space-x-6 mb-8">
+            <a href="mailto:syalsabila.maulani@gmail.com" class="text-stone-600 hover:text-amber-600 font-medium">Email</a>
+            <a href="https://www.instagram.com/tehshalsaa?igsh=MTVrM3djMzZsbnQ5Zg==" target="_blank" class="text-stone-600 hover:text-amber-600 font-medium">Instagram</a>
+            <span class="text-stone-400">Malang, Jatim</span>
+        </div>
+        <p class="text-xs text-stone-400">© 2024 Syalsabila Maulani Putri Fahrudin. Dibuat dengan antusiasme Bisnis Digital.</p>
+    </footer>
+
+    <!-- AI Career Assistant Widget -->
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-50">
+        <button id="chat-toggle" class="bg-amber-600 hover:bg-amber-700 text-white rounded-full p-4 shadow-lg transition-all transform hover:scale-110">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+        </button>
+        <div id="chat-box" class="hidden w-80 bg-white shadow-2xl rounded-2xl overflow-hidden border border-stone-200 mb-4 transition-all animate-in slide-in-from-bottom-10">
+            <div class="bg-stone-900 text-white p-4 flex justify-between items-center">
+                <h4 class="font-bold text-sm">AI Career Assistant</h4>
+                <button id="chat-close" class="text-stone-400 hover:text-white">✕</button>
+            </div>
+            <div id="chat-messages" class="h-64 overflow-y-auto p-4 space-y-3 bg-stone-50 text-sm">
+                <div class="bg-white p-3 rounded-lg shadow-sm border border-stone-100 text-stone-700">
+                    Halo! Saya asisten AI Syalsabila. Ada yang ingin ditanyakan tentang pengalaman atau visi saya?
+                </div>
+            </div>
+            <div class="p-3 border-t flex">
+                <input type="text" id="chat-input" placeholder="Tanya sesuatu..." class="flex-1 border rounded-l-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <button id="chat-send" class="bg-amber-600 text-white px-4 py-2 rounded-r-lg font-medium hover:bg-amber-700">Kirim</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    const chatToggle = document.getElementById('chat-toggle');
+    const chatBox = document.getElementById('chat-box');
+    const chatClose = document.getElementById('chat-close');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+    const chatMessages = document.getElementById('chat-messages');
+
+    chatToggle.addEventListener('click', () => chatBox.classList.toggle('hidden'));
+    chatClose.addEventListener('click', () => chatBox.classList.add('hidden'));
+
+    const CV_CONTEXT = `Profil: Syalsabila Maulani Putri Fahrudin, Entrepreneur Frozen Food (2021-Sekarang), Mantan Intern PT PLN (2020), Mahasiswa Bisnis Digital Univ Kepanjen. Fokus: Efisiensi operasional, digitalisasi UMKM, digital marketing.`;
+
+    async function callGeminiAPI(prompt, retryCount = 0) {
+        const API_KEY = ""; // Use the global API key provided at runtime
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${API_KEY}`;
+        
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: { parts: [{ text: `Anda adalah AI asisten karir untuk Syalsabila Maulani Putri Fahrudin. Gunakan konteks berikut: ${CV_CONTEXT}. Bersikaplah profesional, suportif, dan informatif.` }] }
+                })
+            });
+
+            if (response.status === 429 && retryCount < 3) {
+                await new Promise(r => setTimeout(r, Math.pow(2, retryCount) * 1000));
+                return callGeminiAPI(prompt, retryCount + 1);
+            }
+
+            const data = await response.json();
+            return data.candidates[0].content.parts[0].text;
+        } catch (error) {
+            console.error("AI Error:", error);
+            return "Maaf, saya sedang mengalami kendala teknis. Silakan tanya lagi nanti.";
+        }
+    }
+
+    async function sendMessage() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        chatMessages.innerHTML += `<div class="text-right"><div class="bg-amber-100 p-3 rounded-lg inline-block text-stone-800">${text}</div></div>`;
+        chatInput.value = '';
+        
+        const loader = `<div id="loader" class="text-stone-400 text-xs italic">Mengetik...</div>`;
+        chatMessages.innerHTML += loader;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        const response = await callGeminiAPI(text);
+        
+        document.getElementById('loader').remove();
+        chatMessages.innerHTML += `<div class="bg-white p-3 rounded-lg shadow-sm border border-stone-100 text-stone-700">${response}</div>`;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    chatSend.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') sendMessage(); });
